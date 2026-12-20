@@ -7,7 +7,7 @@
   ...
 }: {
   wayland.windowManager.hyprland = {
-    configType = "hyprlang";
+    configType = "lua";
 #    extraLuaFiles = {
 #     "main.lua" = {
 #       content = ./main.lua;

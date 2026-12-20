@@ -13,7 +13,7 @@
     inputs.nixos-hardware.nixosModules.common-gpu-amd
     inputs.nixos-hardware.nixosModules.common-cpu-amd-pstate
     inputs.nixos-hardware.nixosModules.common-pc-ssd
-    inputs.home-manager.nixosModules.default
+    # inputs.home-manager.nixosModules.default
     ../../modules/google-chrome/config
     ../../modules/stylix/config
     ../../modules/hyprland
@@ -131,6 +131,7 @@
     ## Sound Patchbay
     pavucontrol
 
+    discord
     signal-desktop
     # sys utils
     unzip
@@ -142,7 +143,7 @@
     ## DEV
 
     ## AI / LLM
-    opencode
+    # opencode
 
     ## Langs
     jdk
@@ -184,18 +185,18 @@
     };
   };
 
-  home-manager = {
-    backupFileExtension = "backup";
-    extraSpecialArgs = {inherit inputs;};
-    sharedModules = [
-      ../../modules/home-manager/stylix
-    ];
-    users.vjp = {
-      imports = [
-        ./home.nix
-      ];
-    };
-  };
+  # home-manager = {
+  #   backupFileExtension = "backup";
+  #   extraSpecialArgs = {inherit inputs;};
+  #   sharedModules = [
+  #     ../../modules/home-manager/stylix
+  #   ];
+  #   users.vjp = {
+  #     imports = [
+  #       ./home.nix
+  #     ];
+  #   };
+  # };
   environment.variables.EDITOR = "nvim";
 
   ## gaming
