@@ -175,7 +175,6 @@
     protontricks
     piper
     # calibre -- commented out as build is failing
-    # inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.runelite
   ];
 
   ## Login Manager
@@ -189,9 +188,6 @@
   home-manager = {
     backupFileExtension = "backup";
     extraSpecialArgs = {inherit inputs;};
-    sharedModules = [
-      ../../modules/home-manager/stylix
-    ];
     users.vjp = {
       imports = [
         ./home.nix

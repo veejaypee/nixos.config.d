@@ -34,16 +34,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    hyprhook = {
-      url = "github:Hyprhook/Hyprhook";
-      inputs.hyprland.follows = "hyprland";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    flake-parts = {
-      url = "github:hercules-ci/flake-parts";
-    };
-
     stylix = {
       url = "github:danth/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -60,7 +50,6 @@
     nixpkgs,
     nixos-hardware,
     home-manager,
-    flake-parts,
     browser-previews,
     stylix,
     nixvim,
