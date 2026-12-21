@@ -141,6 +141,7 @@
     glib # gsettings
     jq
     ## DEV
+    claude-code
 
     ## AI / LLM
     # opencode
@@ -160,7 +161,7 @@
     ## Gamedev
     godot
     blender
-    aseprite
+    # aseprite
 
     ## Media
     spotify
@@ -185,18 +186,18 @@
     };
   };
 
-  # home-manager = {
-  #   backupFileExtension = "backup";
-  #   extraSpecialArgs = {inherit inputs;};
-  #   sharedModules = [
-  #     ../../modules/home-manager/stylix
-  #   ];
-  #   users.vjp = {
-  #     imports = [
-  #       ./home.nix
-  #     ];
-  #   };
-  # };
+  home-manager = {
+    backupFileExtension = "backup";
+    extraSpecialArgs = {inherit inputs;};
+    sharedModules = [
+      ../../modules/home-manager/stylix
+    ];
+    users.vjp = {
+      imports = [
+        ./home.nix
+      ];
+    };
+  };
   environment.variables.EDITOR = "nvim";
 
   ## gaming
