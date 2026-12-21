@@ -14,7 +14,6 @@
     withUWSM = true;
   };
   environment.systemPackages = with pkgs; [
-    hyprlock
     hyprpicker
     hypridle
     # hyprsysteminfo

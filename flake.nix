@@ -63,7 +63,6 @@
         specialArgs = {inherit inputs;};
         modules = [
           ./hosts/kamidana/configuration.nix
-          nixos-hardware.nixosModules.common-gpu-amd
           home-manager.nixosModules.home-manager
           stylix.nixosModules.stylix
         ];

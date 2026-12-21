@@ -9,6 +9,8 @@
     ./tmux.nix
     ./hyprland.nix
     ./waybar.nix
+    ./mako.nix
+    ./session.nix
   ];
   home.shell.enableZshIntegration = true;
   programs = {

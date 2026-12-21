@@ -4,15 +4,7 @@
   config,
   ...
 }: {
-  nixpkgs = {
-    # You can add overlays here
-    overlays = [
-    ];
-    # Configure your nixpkgs instance
-    config = {
-      allowUnfree = true;
-    };
-  };
+  # nixpkgs (allowUnfree, overlays) comes from the system config via useGlobalPkgs.
   imports = [
     ./hyprland.nix
     ../../modules/home-manager/.
