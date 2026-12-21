@@ -1,19 +1,6 @@
 {
   description = "veejaypees base flake";
 
-  nixConfig = {
-    substituters = [
-      "https://hyprland.cachix.org"
-      "https://cache.nixos.org/"
-    ];
-    trusted-substituters = ["https://hyprland.cachix.org"];
-    trusted-public-keys = [
-      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-      "hydra.nixos.org-1:CNHJZBh9K4tP3EKF6FkkgeVYsS3ohTl+oS0Qa8bezVs="
-      "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
-    ];
-  };
-
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-unstable";
 
@@ -24,15 +11,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    browser-previews = {
-      url = "github:nix-community/browser-previews";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    hyprland = {
-      url = "github:hyprwm/Hyprland";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # No nixpkgs follows: Hyprland must build against its own pinned nixpkgs,
+    # otherwise hyprland.cachix.org has no matching binaries and it compiles locally.
+    hyprland.url = "github:hyprwm/Hyprland";
 
     stylix = {
       url = "github:danth/stylix";
@@ -50,7 +31,6 @@
     nixpkgs,
     nixos-hardware,
     home-manager,
-    browser-previews,
     stylix,
     nixvim,
     hyprland,

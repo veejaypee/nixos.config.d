@@ -8,6 +8,8 @@
 }: {
   stylix = {
     enable = true;
+    # Stylix tracks master while nixpkgs/home-manager are unstable; mismatch accepted.
+    enableReleaseChecks = false;
     opacity = {
       desktop = 0.25;
       terminal = 0.9;

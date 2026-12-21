@@ -14,7 +14,6 @@
     inputs.nixos-hardware.nixosModules.common-cpu-amd-pstate
     inputs.nixos-hardware.nixosModules.common-pc-ssd
     # inputs.home-manager.nixosModules.default
-    ../../modules/google-chrome/config
     ../../modules/stylix/config
     ../../modules/hyprland
     ../../modules/fonts
@@ -41,7 +40,15 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
-  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings = {
+    experimental-features = ["nix-command" "flakes"];
+    # Prebuilt Hyprland binaries. Set here (not in the flake's nixConfig) because
+    # flake nixConfig is ignored for non-trusted users. cache.nixos.org is kept
+    # by the NixOS module's defaults.
+    substituters = ["https://hyprland.cachix.org"];
+    trusted-substituters = ["https://hyprland.cachix.org"];
+    trusted-public-keys = ["hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="];
+  };
 
   # bluetooth
   # hardware.bluetooth.enable = true; # enables support for Bluetooth

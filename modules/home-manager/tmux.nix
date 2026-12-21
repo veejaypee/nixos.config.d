@@ -13,18 +13,20 @@
     keyMode = "vi";
     mouse = true;
 
-    plugins = with pkgs; [
-      tmuxPlugins.catppuccin
-      tmuxPlugins.vim-tmux-navigator
-      tmuxPlugins.continuum
-      tmuxPlugins.resurrect
+    # Theme comes from Stylix (stylix.targets.tmux).
+    # Order matters: plugin options must be set before the plugin's run-shell.
+    # continuum is loaded at the very end of extraConfig instead (see below).
+    plugins = with pkgs.tmuxPlugins; [
+      vim-tmux-navigator
+      {
+        plugin = resurrect;
+        extraConfig = "set -g @resurrect-capture-pane-contents 'on'";
+      }
     ];
 
     extraConfig = ''
       set -g default-terminal "tmux-256color"
       set -ag terminal-overrides ",xterm-256color:Tc"
-
-      set -g @catppuccin_flavor 'mocha'
 
       set -g escape-time 0
       set -g status-interval 30
@@ -41,6 +43,10 @@
       unbind \"
       bind - split-window -v -c "#{pane_current_path}"
 
+      # Kill pane / window without the y/n confirmation prompt
+      bind x kill-pane
+      bind & kill-window
+
       # New window in same path
       bind c new-window -c "#{pane_current_path}"
 
@@ -54,7 +60,7 @@
       bind-key -T copy-mode-vi 'v' send -X begin-selection
 
       # Copy text with "y"
-      bind -T copy-mode-vi 'y' send-keys -X copy-pipe-and-cancel "pbcopy"
+      bind -T copy-mode-vi 'y' send-keys -X copy-pipe-and-cancel "wl-copy"
 
       # Paste yanked text with "Prefix + P" ("Prefix + p" goes to previous window)
       bind P paste-buffer
@@ -72,8 +78,12 @@
       set -g automatic-rename on
       set-option -g automatic-rename-format '#{pane_current_command}'
 
+      # tmux-continuum: must load LAST. Its autosave hooks into status-right,
+      # which the Stylix theme overwrites; loading it earlier silently disables
+      # autosaving (and therefore auto-restore). Requires resurrect (loaded above).
       set -g @continuum-restore 'on'
-      set -g @resurrect-capture-pane-contents 'on'
+      set -g @continuum-save-interval '15'
+      run-shell ${pkgs.tmuxPlugins.continuum.rtp}
     '';
   };
 }

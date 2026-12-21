@@ -27,7 +27,7 @@
   # environment.
   home.packages = with pkgs; [
     ## Dev
-    inputs.nixvim.packages.${system}.default
+    inputs.nixvim.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # # Adds the 'hello' command to your environment. It prints a friendly
     # # "Hello, world!" when run.
