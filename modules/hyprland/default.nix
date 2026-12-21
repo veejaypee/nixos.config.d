@@ -24,9 +24,7 @@ in {
   };
   environment.systemPackages = with pkgs; [
     hyprpicker
-    hypridle
     # hyprsysteminfo
-    hyprpolkitagent
     hyprsunset
     hyprshot
     # hyprpaper

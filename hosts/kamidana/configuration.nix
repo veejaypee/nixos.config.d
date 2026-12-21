@@ -21,6 +21,8 @@
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
+  # Each generation with linuxPackages_latest adds a kernel+initrd to the ESP.
+  boot.loader.systemd-boot.configurationLimit = 10;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
@@ -49,6 +51,13 @@
     trusted-substituters = ["https://hyprland.cachix.org"];
     trusted-public-keys = ["hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="];
   };
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+  nix.optimise.automatic = true;
 
   # bluetooth
   # hardware.bluetooth.enable = true; # enables support for Bluetooth
@@ -83,7 +92,6 @@
   };
 
   # Wayland ENVs for chromium based apps
-  environment.sessionVariables.WLR_NO_HARDWARE_CURSORS = "1";
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   ## Sound
@@ -127,8 +135,6 @@
     wget
     git
     wofi
-    networkmanagerapplet
-    mako
     # xdg-desktop-portal
     wl-clipboard
     yazi
@@ -143,7 +149,6 @@
     # sys utils
     unzip
     ripgrep
-    fzf #fuzzySearchFinder
     fd
     glib # gsettings
     jq
@@ -154,8 +159,8 @@
     # opencode
 
     ## Langs
+    # jdk17 removed: collided with jdk (21) on bin/java; jdk won.
     jdk
-    jdk17
     #python3
     nodejs
     nodenv
