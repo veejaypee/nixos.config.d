@@ -70,15 +70,6 @@
     system = "x86_64-linux";
   in {
     nixosConfigurations = {
-      yorishiro = nixpkgs.lib.nixosSystem {
-        specialArgs = {inherit inputs;};
-        modules = [
-          ./hosts/yorishiro/configuration.nix
-          nixos-hardware.nixosModules.lenovo-thinkpad-p14s-amd-gen5
-          home-manager.nixosModules.home-manager
-          stylix.nixosModules.stylix
-        ];
-      };
       kamidana = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [
